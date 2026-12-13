@@ -21,5 +21,32 @@
             "blender.exe",
             "Blender 5.2 LTS"
         ]
-    ]
+    ],
+    "checkver": {
+        "url": "https://download.blender.org/release/Blender5.2/",
+        "script": [
+            "try {",
+            "    $latestVersion = [regex]::Matches($page, 'href=\"blender-(?<version>5\\.2\\.\\d+)-windows-x64\\.zip\"') | ForEach-Object {",
+            "        [version]$_.Groups['version'].Value",
+            "    } | Sort-Object -Descending | Select-Object -First 1",
+            "    if (-not $latestVersion) { throw 'No version found' }",
+            "    Write-Output $latestVersion.ToString()",
+            "}",
+            "catch {",
+            "    Write-Output ''",
+            "}"
+        ],
+        "regex": "(\\d+\\.\\d+\\.\\d+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://download.blender.org/release/Blender$majorVersion.$minorVersion/blender-$version-windows-x64.zip",
+                "extract_dir": "blender-$version-windows-x64"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/blender-$version.sha256"
+        }
+    }
 }

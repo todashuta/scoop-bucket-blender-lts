@@ -3,8 +3,11 @@
 ## 更新手順
 
 - ※現在メンテナンス対象としているバージョン
-    - Blender 5.2: ./buckets/blender5.2.json
-    - Blender 4.5: ./buckets/blender4.5.json
+    - Blender 5.2: ./bucket/blender5.2.json
+    - Blender 4.5: ./bucket/blender4.5.json
+- パッチバージョンの更新は `.github/workflows/excavator.yml`（毎日1回）が `checkver` / `autoupdate` を使って自動実行する
+- 新しい LTS 系列を追加する時は `checkver` / `autoupdate` を設定し、EOL になった系列からは `checkver` / `autoupdate` を削除する
+- 手動で更新する時は Windows なら `.\bin\checkver.ps1 -Update` を使うか、以下の手順で更新する
 - Blenderのreleaseページを確認する
     - https://download.blender.org/release/Blender5.2/
     - https://download.blender.org/release/Blender4.5/
@@ -19,7 +22,7 @@
     - architecture.64bit.hash
     - architecture.64bit.extract_dir ※バージョン番号だけ更新すればよい。zipを実際にダウンロードして構造を確認する必要はない。
 - 更新後に JSON の形式チェックをする（scoop install で実際にダウンロードして確認する必要はない）
-    - `Get-Content buckets/blender5.2.json -Raw | ConvertFrom-Json`
+    - `Get-Content bucket/blender5.2.json -Raw | ConvertFrom-Json`
 - コミットする
     - メッセージは既存の慣習に合わせて `Update (<5.2系の最新版>, <4.5系の最新版>)` の形にする（例: `Update (5.2.3, 4.5.15)`）
     - 両方の bucket を同時に更新した場合は 1 コミットにまとめてよい（過去の履歴がそうなっている）
@@ -56,9 +59,9 @@ done
 curl -s "https://download.blender.org/release/Blender4.5/blender-4.5.15.sha256" | grep 'windows-x64.zip'
 
 # JSON の形式チェック
-jq empty buckets/blender5.2.json
+jq empty bucket/blender5.2.json
 # jq が入っていない環境では python3 でもよい
-python3 -c 'import json,sys; json.load(open(sys.argv[1]))' buckets/blender5.2.json
+python3 -c 'import json,sys; json.load(open(sys.argv[1]))' bucket/blender5.2.json
 ```
 
 - `sort -V` は macOS 標準の `sort` が対応していない古い環境がある。その場合は `sort -V` を `python3` のバージョン比較に置き換える。
