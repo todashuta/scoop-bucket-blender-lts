@@ -1,6 +1,12 @@
 README
 ======
 
+A Scoop bucket for [Blender LTS](https://www.blender.org/download/lts/) releases.
+
+- Stay on an LTS series and receive patch updates without jumping to a newer minor/major release (unlike `extras/blender`).
+- Install multiple LTS versions side by side with versioned commands (`blender-5.2`, `blender-4.5`, ...) and shortcuts, including EOL releases for older projects.
+- Manage and update everything through Scoop (`scoop update *`) without a separate launcher tool.
+
 Usage
 -----
 
